@@ -11,25 +11,25 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+import java.util.Objects;
 
 @Service
 public class FuzzySetService {
     private final Map<FuzzySetOperationType, IFuzzySetOperation> operations;
 
-    public FuzzySetService(List<IFuzzySetOperation> operationList){
+    public FuzzySetService(List<IFuzzySetOperation> operationList) {
         this.operations = operationList.stream()
+                .filter(Objects::nonNull)
                 .collect(Collectors.toMap(
-                        IFuzzySetOperation::getType,
-                        Function.identity()
-                ));
+                        op -> op.getType(),
+                        Function.identity()));
     }
 
     public FuzzySet calculate(
             FuzzySetOperationType operationType,
             FuzzySet a,
             FuzzySet b,
-            double step
-    ){
+            double step) {
         checkStep(step);
 
         IFuzzySetOperation operation = operations.get(operationType);
@@ -46,8 +46,9 @@ public class FuzzySetService {
             default -> throw new IllegalArgumentException("Unsupported operation");
         }
     }
-    private void checkStep(double step){
-        if (!Double.isFinite(step) || step <= 0){
+
+    private void checkStep(double step) {
+        if (!Double.isFinite(step) || step <= 0) {
             throw new IllegalArgumentException("Invalid step: must be positive and finite.");
         }
     }

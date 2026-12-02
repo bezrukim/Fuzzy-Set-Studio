@@ -13,6 +13,6 @@ class NegationOperationTest {
     public void negationOperationTest() {
         FuzzySet A = new FuzzySet(new Point(0, 0), new Point(0.5, 1.0), new Point(1.0, 1.0), new Point(1.5, 0.0));
         FuzzySet negA = negationOperation.apply(A, 0.1);
-        assertNull(negA, "Размер: " + negA.getFuzzySetPoints().size());
+        assertNotNull(negA, "Размер: " + negA.getFuzzySetPoints().size());
     }
 }
